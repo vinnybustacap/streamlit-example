@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=spiral --cov-report=term-missing --cov-report=html"
+
+[tool.coverage.run]
+source = ["spiral"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
