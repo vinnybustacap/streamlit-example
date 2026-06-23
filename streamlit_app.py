@@ -1,7 +1,7 @@
 import altair as alt
-import numpy as np
-import pandas as pd
 import streamlit as st
+
+from spiral import create_spiral_dataframe
 
 """
 # Welcome to Streamlit!
@@ -16,19 +16,7 @@ In the meantime, below is an example of what you can do with just a few lines of
 num_points = st.slider("Number of points in spiral", 1, 10000, 1100)
 num_turns = st.slider("Number of turns in spiral", 1, 300, 31)
 
-indices = np.linspace(0, 1, num_points)
-theta = 2 * np.pi * num_turns * indices
-radius = indices
-
-x = radius * np.cos(theta)
-y = radius * np.sin(theta)
-
-df = pd.DataFrame({
-    "x": x,
-    "y": y,
-    "idx": indices,
-    "rand": np.random.randn(num_points),
-})
+df = create_spiral_dataframe(num_points, num_turns)
 
 st.altair_chart(alt.Chart(df, height=700, width=700)
     .mark_point(filled=True)
